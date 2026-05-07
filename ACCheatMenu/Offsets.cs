@@ -22,7 +22,12 @@ namespace ACCheatMenu
             iDead = 0xB4,
             sName = 0x205,
             iTeam = 0x30C,
-            iCurrentAmmo
+            iRifleAmmo = 0x140,
+            iSniperAmmo = 0x13C,
+            iSmgAmmo = 0x138,
+            iShotgunAmmo = 0x134,
+            iCarbineAmmo = 0x130
+
             ;
 
     }

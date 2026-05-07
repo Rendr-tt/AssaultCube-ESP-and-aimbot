@@ -1,5 +1,7 @@
 using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Threading;
+using Swed32;
 
 namespace ACCheatMenu
 {
@@ -42,7 +44,10 @@ namespace ACCheatMenu
                 entities = m.ReadEntities(localPlayer);
                 entities = entities.OrderBy(o => o.mag).ToList();
 
-                if (GetAsyncKeyState(Keys.XButton2) < 0)
+                m.InfAmmo(localPlayer);
+                
+
+                if (GetAsyncKeyState(Keys.XButton1) < 0)
                 {
                     if (entities.Count > 0)
                     {

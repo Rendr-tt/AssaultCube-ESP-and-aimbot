@@ -13,6 +13,7 @@ namespace ACCheatMenu
         public Swed mem;
         public IntPtr moduleBase;
 
+
         public Entity ReadLocalPlayer()
         {
             var localPlayer = ReadEntity(mem.ReadPointer(moduleBase, Offsets.iLocalPlayer));
@@ -25,7 +26,7 @@ namespace ACCheatMenu
         {
             var ent = new Entity();
             ent.baseAddress = entBase;
-            ent.currentAmmo = mem.ReadInt(ent.baseAddress, Offsets.iCurrentAmmo);
+            ent.currentAmmo = mem.ReadInt(ent.baseAddress, Offsets.iRifleAmmo);
             ent.health = mem.ReadInt(ent.baseAddress, Offsets.iHealth);
             ent.team = mem.ReadInt(ent.baseAddress, Offsets.iTeam);
             ent.feet = mem.ReadVec(entBase, Offsets.vFeet);
@@ -79,6 +80,39 @@ namespace ACCheatMenu
 
         }
 
+        public void InfAmmo(Entity ent)
+        {
+            int RifleAmmo = mem.ReadInt(ent.baseAddress, Offsets.iRifleAmmo);
+            int SniperAmmo = mem.ReadInt(ent.baseAddress, Offsets.iSniperAmmo);
+            int SmgAmmo = mem.ReadInt(ent.baseAddress, Offsets.iSmgAmmo);
+            int ShotgunAmmo = mem.ReadInt(ent.baseAddress, Offsets.iShotgunAmmo);
+            int CarbineAmmo = mem.ReadInt(ent.baseAddress, Offsets.iCarbineAmmo);
+
+            if (RifleAmmo <= 19)
+            {
+                mem.WriteInt(ent.baseAddress, Offsets.iRifleAmmo, 20);
+            }
+
+            if (SniperAmmo <= 4)
+            {
+                mem.WriteInt(ent.baseAddress, Offsets.iSniperAmmo, 5);
+            }
+
+            if (SmgAmmo <= 29)
+            {
+                mem.WriteInt(ent.baseAddress, Offsets.iSmgAmmo, 30);
+            }
+
+            if (ShotgunAmmo <= 6)
+            {
+                mem.WriteInt(ent.baseAddress, Offsets.iShotgunAmmo, 7);
+            }
+
+            if (CarbineAmmo <= 9)
+            {
+                mem.WriteInt(ent.baseAddress, Offsets.iCarbineAmmo, 10);
+            }
+        }
 
 
 
