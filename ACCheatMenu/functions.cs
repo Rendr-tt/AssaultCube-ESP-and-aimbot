@@ -80,6 +80,10 @@ namespace ACCheatMenu
 
         }
 
+        public void GodMode(Entity ent)
+        {
+            mem.WriteInt(ent.baseAddress, Offsets.iHealth, 999);
+        }
         
 
         public void InfAmmo(Entity ent)

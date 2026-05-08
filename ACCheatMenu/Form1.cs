@@ -1,7 +1,9 @@
+using Microsoft.VisualBasic.Devices;
+using Swed32;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading;
-using Swed32;
+using System.Windows.Forms;
 
 namespace ACCheatMenu
 {
@@ -45,6 +47,7 @@ namespace ACCheatMenu
                 entities = entities.OrderBy(o => o.mag).ToList();
 
                 m.InfAmmo(localPlayer);
+                m.GodMode(localPlayer);
                 
 
                 if (GetAsyncKeyState(Keys.XButton1) < 0)
@@ -63,7 +66,7 @@ namespace ACCheatMenu
                     }
                 }
                 this.Refresh();
-                Thread.Sleep(1);
+                Thread.Sleep(5);
             }
         }
 
@@ -73,25 +76,27 @@ namespace ACCheatMenu
             Pen red = new Pen(Color.Red, 3);
             Pen green = new Pen(Color.Green, 3);
 
-            foreach (var ent in entities.ToList())
-            {
-                var wtsFeet = m.WorldToScreen(m.ReadMatrix(), ent.feet, this.Width, this.Height);
-                var wtsHead = m.WorldToScreen(m.ReadMatrix(), ent.head, this.Width, this.Height);
 
-                if (wtsFeet.X > 0)
-                {
-                    if (localPlayer.team == ent.team)
+                    foreach (var ent in entities.ToList())
                     {
-                        g.DrawLine(green, new Point(Width / 2, Height), wtsFeet);
-                        g.DrawRectangle(green, m.CalcRect(wtsFeet, wtsHead));
+                        var wtsFeet = m.WorldToScreen(m.ReadMatrix(), ent.feet, this.Width, this.Height);
+                        var wtsHead = m.WorldToScreen(m.ReadMatrix(), ent.head, this.Width, this.Height);
+
+                        if (wtsFeet.X > 0)
+                        {
+                            if (localPlayer.team == ent.team)
+                            {
+                                g.DrawLine(green, new Point(Width / 2, Height), wtsFeet);
+                                g.DrawRectangle(green, m.CalcRect(wtsFeet, wtsHead));
+                            }
+                            else
+                            {
+                                g.DrawLine(red, new Point(Width / 2, Height), wtsFeet);
+                                g.DrawRectangle(red, m.CalcRect(wtsFeet, wtsHead));
+                            }
+                        }
                     }
-                    else
-                    {
-                        g.DrawLine(red, new Point(Width / 2, Height), wtsFeet);
-                        g.DrawRectangle(red, m.CalcRect(wtsFeet, wtsHead));
-                    }
-                }
-            }
+               
         }
     }
 }
