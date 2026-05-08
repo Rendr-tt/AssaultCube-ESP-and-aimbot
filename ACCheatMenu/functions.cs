@@ -40,7 +40,7 @@ namespace ACCheatMenu
             var entities = new List<Entity>();
             var entityList = mem.ReadPointer(moduleBase, Offsets.iEntityList);
 
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 32; i++)
             {
                 var currentEntBase = mem.ReadPointer(entityList, i * 0x4);
                 var ent = ReadEntity(currentEntBase);
@@ -80,39 +80,19 @@ namespace ACCheatMenu
 
         }
 
+        
+
         public void InfAmmo(Entity ent)
         {
-            int RifleAmmo = mem.ReadInt(ent.baseAddress, Offsets.iRifleAmmo);
-            int SniperAmmo = mem.ReadInt(ent.baseAddress, Offsets.iSniperAmmo);
-            int SmgAmmo = mem.ReadInt(ent.baseAddress, Offsets.iSmgAmmo);
-            int ShotgunAmmo = mem.ReadInt(ent.baseAddress, Offsets.iShotgunAmmo);
-            int CarbineAmmo = mem.ReadInt(ent.baseAddress, Offsets.iCarbineAmmo);
-
-            if (RifleAmmo <= 19)
-            {
-                mem.WriteInt(ent.baseAddress, Offsets.iRifleAmmo, 20);
-            }
-
-            if (SniperAmmo <= 4)
-            {
-                mem.WriteInt(ent.baseAddress, Offsets.iSniperAmmo, 5);
-            }
-
-            if (SmgAmmo <= 29)
-            {
-                mem.WriteInt(ent.baseAddress, Offsets.iSmgAmmo, 30);
-            }
-
-            if (ShotgunAmmo <= 6)
-            {
-                mem.WriteInt(ent.baseAddress, Offsets.iShotgunAmmo, 7);
-            }
-
-            if (CarbineAmmo <= 9)
-            {
-                mem.WriteInt(ent.baseAddress, Offsets.iCarbineAmmo, 10);
-            }
+            mem.WriteInt(ent.baseAddress, Offsets.iRifleAmmo, 20);
+            mem.WriteInt(ent.baseAddress, Offsets.iSniperAmmo, 5);
+            mem.WriteInt(ent.baseAddress, Offsets.iSmgAmmo, 30);
+            mem.WriteInt(ent.baseAddress, Offsets.iShotgunAmmo, 7);
+            mem.WriteInt(ent.baseAddress, Offsets.iCarbineAmmo, 10);
+            mem.WriteInt(ent.baseAddress, Offsets.iPistolAmmo, 10);
+            mem.WriteInt(ent.baseAddress, Offsets.iAkimboAmmo, 20);
         }
+       
 
 
 

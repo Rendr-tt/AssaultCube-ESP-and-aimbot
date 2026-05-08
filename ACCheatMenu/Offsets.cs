@@ -26,7 +26,9 @@ namespace ACCheatMenu
             iSniperAmmo = 0x13C,
             iSmgAmmo = 0x138,
             iShotgunAmmo = 0x134,
-            iCarbineAmmo = 0x130
+            iCarbineAmmo = 0x130,
+            iPistolAmmo = 0x12C,
+            iAkimboAmmo = 0x148
 
             ;
 
